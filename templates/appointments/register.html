@@ -1,0 +1,108 @@
+
+{% extends "appointments/base.html" %}
+
+{% block title %}Créer un compte | Rendez-vous{% endblock %}
+
+{% block content %}
+
+<section class="login-section">
+
+    <div class="login-intro">
+
+        <span class="login-tag">REJOIGNEZ-NOUS</span>
+
+        <h1>Votre espace personnel commence ici.</h1>
+
+        <p>
+            Créez votre compte pour profiter d'une gestion simple,
+            rapide et organisée de vos rendez-vous.
+        </p>
+
+        <div class="login-decoration">
+            <div class="decoration-icon">✓</div>
+            <div>
+                <strong>Un compte personnel</strong>
+                <small>Vos informations restent associées à votre compte.</small>
+            </div>
+        </div>
+
+        <div class="login-decoration">
+            <div class="decoration-icon"></div>
+            <div>
+                <strong>Un meilleur suivi</strong>
+                <small>Consultez l'évolution de vos demandes.</small>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="login-card register-card">
+
+        <div class="login-heading">
+
+            <span class="login-icon">✦</span>
+
+            <p class="eyebrow">NOUVEAU CLIENT</p>
+
+            <h2>Créer mon compte</h2>
+
+            <p>Complétez les informations ci-dessous.</p>
+
+        </div>
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            {% for field in form %}
+
+                <label for="{{ field.id_for_label }}">
+                    {{ field.label }} *
+                </label>
+
+                {{ field }}
+
+                {% if field.help_text %}
+                    <small class="field-help">
+                        {{ field.help_text|safe }}
+                    </small>
+                {% endif %}
+
+                {% if field.errors %}
+                    <div class="error">
+                        {{ field.errors|striptags }}
+                    </div>
+                {% endif %}
+
+            {% endfor %}
+
+            {% if form.non_field_errors %}
+                <div class="error">
+                    {{ form.non_field_errors|striptags }}
+                </div>
+            {% endif %}
+
+            <button class="btn login-submit" type="submit">
+                Créer mon compte <span>→</span>
+            </button>
+
+        </form>
+
+        <div class="login-divider">
+            <span>OU</span>
+        </div>
+
+        <p class="register-link">
+            Vous avez déjà un compte ?
+            <a href="{% url 'client_login' %}">Se connecter</a>
+        </p>
+
+        <p class="login-security">
+             Vos informations sont utilisées pour gérer votre compte.
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}

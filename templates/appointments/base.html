@@ -1,0 +1,134 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Rendez-vous{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+  <style>
+    :root {
+      --bg-sky: #E0F2FE;
+      --surface-white: #FFFFFF;
+      --lagoon: #1FA6A6;
+      --lagoon-dark: #158080;
+      --sand: #D9B26F;
+      --text-dark: #0F172A;
+      --text-muted: #475569;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background-color: var(--bg-sky) !important;
+      background: linear-gradient(135deg, #E0F2FE 0%, #BAE6FD 100%) !important;
+      color: var(--text-dark);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 32px 20px;
+    }
+
+    .card {
+      background-color: var(--surface-white) !important;
+      border: 2px solid var(--sand);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+    }
+
+    .btn-primary {
+      background-color: var(--lagoon);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--lagoon-dark);
+    }
+  </style>
+    <header class="site-header">
+        <div class="header-container">
+
+            <a class="brand" href="/">
+                Rendez-vous<span>.</span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle"
+                    aria-label="Ouvrir le menu"
+                    aria-expanded="false">
+            </button>
+
+            <nav class="main-nav" id="mainNav">
+
+                <a href="/">Accueil</a>
+
+                {% if user.is_authenticated %}
+                    <a href="{% url 'book' %}">Réserver</a>
+
+                    <span class="nav-user">
+                        Bonjour, {{ user.first_name|default:user.username }}
+                    </span>
+
+                    <a href="{% url 'client_logout' %}" class="nav-button">
+                        Déconnexion
+                    </a>
+                {% else %}
+                    <a href="{% url 'client_login' %}">Connexion</a>
+
+                    <a href="{% url 'client_register' %}" class="nav-button">
+                        Créer un compte
+                    </a>
+                {% endif %}
+
+                <a href="{% url 'admin_login' %}">Administration</a>
+
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-container">
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="notice">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+    <footer class="site-footer">
+        <p>© {% now "Y" %} Rendez-vous.</p>
+        <p>Une gestion simple et moderne de vos rendez-vous.</p>
+        <p>© Yeta_Pascal.</p>
+    </footer>
+
+    <script src="{% static 'js/validation.js' %}"></script>
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+</html>
